@@ -2,7 +2,7 @@ import ckan.plugins as plugins
 import ckan.plugins.toolkit as toolkit
 from ckan.lib.plugins import DefaultTranslation
 
-from ckanext.freshfiles import actions, auth, cli, fetch, views
+from ckanext.freshfiles import actions, auth, cli, fetch, new_resource, views
 from ckanext.freshfiles.model import forget
 
 
@@ -29,6 +29,7 @@ class FreshfilesPlugin(plugins.SingletonPlugin, DefaultTranslation):
 
     def update_config(self, config_):
         toolkit.add_template_directory(config_, "templates")
+        toolkit.add_resource("assets", "ckanext-freshfiles")
 
     def update_config_schema(self, schema):
         """Let sysadmins change the allowed origins without a deploy."""
@@ -56,6 +57,18 @@ class FreshfilesPlugin(plugins.SingletonPlugin, DefaultTranslation):
         return cli.get_commands()
 
     # IResourceController
+
+    def before_resource_create(self, context, resource):
+        """Take the private source out of a new resource before it is saved."""
+        new_resource.take_source(context, resource)
+
+    def after_resource_create(self, context, resource):
+        """Save the source taken from the new resource and download its file."""
+        new_resource.save_source(context, resource)
+
+    def before_resource_update(self, context, current, resource):
+        """The source of an existing resource is managed in its own tab."""
+        new_resource.drop_fields(resource)
 
     def before_resource_delete(self, context, resource, resources):
         """Forget the source of a deleted resource (same transaction as the delete)."""

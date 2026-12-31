@@ -75,6 +75,8 @@ def resource(id, resource_id):
     return tk.render("freshfiles/resource.html", {
         "pkg_dict": pkg_dict, "pkg": pkg_dict, "resource": res, "dataset_type": pkg_dict["type"],
         "source": source, "checks": checks, "data": form or source or {}, "errors": errors,
+        # without a source the form is only shown when the editor asks for it
+        "show_form": bool(source or errors or request.args.get("setup")),
     })
 
 

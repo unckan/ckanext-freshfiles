@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 19:00+0000\n"
+"POT-Creation-Date: 2026-12-31 20:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,6 +31,16 @@ msgstr ""
 
 #: ckanext/freshfiles/auth.py:10
 msgid "Only editors of the resource can manage its source"
+msgstr ""
+
+#: ckanext/freshfiles/new_resource.py:89
+msgid "The file was downloaded from the source. It will be updated automatically."
+msgstr ""
+
+#: ckanext/freshfiles/new_resource.py:92
+msgid ""
+"The resource was created, but its file could not be downloaded from the "
+"source. See the Automatic update tab of the resource."
 msgstr ""
 
 #: ckanext/freshfiles/plugin.py:15
@@ -63,7 +73,7 @@ msgstr ""
 msgid "Saved. The source will be checked on the next scheduled run."
 msgstr ""
 
-#: ckanext/freshfiles/views.py:86
+#: ckanext/freshfiles/views.py:88
 msgid "Need to be system administrator to administer"
 msgstr ""
 
@@ -100,7 +110,7 @@ msgid "Source"
 msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:14
-#: ckanext/freshfiles/templates/freshfiles/resource.html:35
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:18
 msgid "Check"
 msgstr ""
 
@@ -129,17 +139,17 @@ msgid "with private headers"
 msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:33
-#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:15
 msgid "Daily"
 msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:33
-#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:15
 msgid "Weekly"
 msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:33
-#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:15
 msgid "Monthly"
 msgstr ""
 
@@ -180,63 +190,89 @@ msgid "Last error"
 msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/resource.html:25
+msgid ""
+"This resource already has an uploaded file. If you turn the automatic "
+"update on, that file will be replaced by the one downloaded from the "
+"source URL."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:27
+msgid ""
+"This resource is a link today. If you turn the automatic update on, it "
+"will become an uploaded file with the content downloaded from the source "
+"URL."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:33
+msgid "The automatic update is off for this resource."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:36
+msgid "Turn on the automatic update"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:48
+msgid "Turn off"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:50
+msgid "Check now"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:53
+msgid "Cancel"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:55
+msgid "Save"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:61
+msgid "Latest checks"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:64
+msgid "Date"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:64
+msgid "Result"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:64
+msgid "Detail"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:7
 msgid "Source URL"
 msgstr ""
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:28
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:11
 msgid ""
 "If the URL carries a token (what comes after the ?), its value is hidden "
 "once saved. To change it, write the full URL again."
 msgstr ""
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:37
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:20
 msgid "Private headers"
 msgstr ""
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:40
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:23
 msgid ""
 "Optional. One per line, as Name: value. Use them when the source needs a "
 "token or a password. Saved values are never shown again."
 msgstr ""
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:42
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:25
 msgid "Saved headers:"
 msgstr ""
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:42
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:25
 msgid "Leave this empty to keep them."
 msgstr ""
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:47
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:30
 msgid "Remove the saved headers"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:53
-msgid "Turn off"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:55
-msgid "Check now"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:57
-msgid "Save"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:62
-msgid "Latest checks"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:65
-msgid "Date"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:65
-msgid "Result"
-msgstr ""
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:65
-msgid "Detail"
 msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/snippets_status.html:3
@@ -253,5 +289,16 @@ msgstr ""
 
 #: ckanext/freshfiles/templates/freshfiles/snippets_status.html:9
 msgid "Not checked yet"
+msgstr ""
+
+#: ckanext/freshfiles/templates/package/snippets/resource_upload_field.html:13
+msgid "Update automatically from another system"
+msgstr ""
+
+#: ckanext/freshfiles/templates/package/snippets/resource_upload_field.html:15
+msgid ""
+"The portal downloads the file from the source URL now and looks for "
+"changes on a schedule. The source URL and its headers are private: they "
+"are never published. The resource becomes an uploaded file, not a link."
 msgstr ""
 

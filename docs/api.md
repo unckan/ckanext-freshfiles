@@ -52,6 +52,39 @@ Returned by `freshfiles_source_show`, `freshfiles_source_save` and
 | `last_changed` | When the file of the resource was last replaced (UTC) |
 | `next_check` | When it is due again (UTC); `null` means on the next scheduled run |
 
+## Creating a resource that updates itself
+
+There is no new action for this: `resource_create` takes three more
+parameters. They are taken out before the resource is saved, so they never
+become fields of the resource.
+
+- `freshfiles_source_url`: URL to download the file from. Without it the
+  other two are ignored and the resource is created as usual.
+- `freshfiles_frequency` (optional): `daily`, `weekly` or `monthly`.
+  Default: `weekly`.
+- `freshfiles_headers` (optional): private request headers, as an object or
+  as text with one `Name: value` per line.
+
+The resource is created, its source is saved and the file is downloaded
+right away. `resource_create` returns the resource as it was saved, before
+that download: call `resource_show` or `freshfiles_source_show` to see the
+result. Until a download succeeds, the URL of the resource is the page of
+its dataset.
+
+```bash
+curl -X POST -H "Authorization: $TOKEN" -H "Content-Type: application/json" \
+  https://ckan.example.org/api/3/action/resource_create \
+  -d '{"package_id": "university-statistics", "name": "Staff salary scales",
+       "freshfiles_source_url": "https://reports.example.org/salary-scales.csv?token=4f9c2a71",
+       "freshfiles_frequency": "monthly"}'
+```
+
+These parameters only work in `resource_create`. In `resource_update` and
+`resource_patch` they are ignored: the source of an existing resource is
+managed with the actions below. Do not send them inside the resources of
+`package_create` or `package_update`: there they would be stored as public
+fields of the resource.
+
 ## freshfiles_source_show
 
 Show the source of a resource.

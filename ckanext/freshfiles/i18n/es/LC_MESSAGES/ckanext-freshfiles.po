@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ckanext-freshfiles 0.0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 19:00+0000\n"
+"POT-Creation-Date: 2026-12-31 20:37+0000\n"
 "PO-Revision-Date: 2026-12-31 18:11+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.10.3\n"
 
 #: ckanext/freshfiles/actions.py:68
 msgid "This resource has no source"
@@ -35,10 +35,24 @@ msgstr "Escribí una cabecera por línea, como Nombre: valor"
 msgid "Only editors of the resource can manage its source"
 msgstr "Solo quienes pueden editar el recurso pueden gestionar su fuente"
 
+#: ckanext/freshfiles/new_resource.py:89
+msgid "The file was downloaded from the source. It will be updated automatically."
+msgstr "El archivo se descargó desde la fuente. Se va a actualizar automáticamente."
+
+#: ckanext/freshfiles/new_resource.py:92
+msgid ""
+"The resource was created, but its file could not be downloaded from the "
+"source. See the Automatic update tab of the resource."
+msgstr ""
+"El recurso se creó, pero no se pudo descargar su archivo desde la fuente. "
+"Mirá la pestaña Actualización automática del recurso."
+
 #: ckanext/freshfiles/plugin.py:15
 #, python-brace-format
 msgid "Write ALL or sites as https://host, separated by spaces. Not valid: {item}"
-msgstr "Escribí ALL o sitios como https://host, separados por espacios. No es válido: {item}"
+msgstr ""
+"Escribí ALL o sitios como https://host, separados por espacios. No es válido:"
+" {item}"
 
 #: ckanext/freshfiles/views.py:18
 #, python-brace-format
@@ -65,7 +79,7 @@ msgstr "Se desactivó la actualización automática. Se conservó el archivo act
 msgid "Saved. The source will be checked on the next scheduled run."
 msgstr "Guardado. La fuente se revisará en la próxima corrida programada."
 
-#: ckanext/freshfiles/views.py:86
+#: ckanext/freshfiles/views.py:88
 msgid "Need to be system administrator to administer"
 msgstr "Hay que ser administrador del sistema"
 
@@ -83,18 +97,18 @@ msgstr "Actualizaciones automáticas: sitios permitidos"
 msgid ""
 "Sites the portal may download files from. ALL allows any public site. "
 "Internal systems are only reached when listed here, as https://host or "
-"http://host:port, separated by spaces. Remove ALL to allow only the "
-"listed sites."
+"http://host:port, separated by spaces. Remove ALL to allow only the listed "
+"sites."
 msgstr ""
 "Sitios desde los que el portal puede descargar archivos. ALL permite "
-"cualquier sitio público. A los sistemas internos solo se llega si están "
-"en esta lista, como https://host o http://host:puerto, separados por "
-"espacios. Quitá ALL para permitir solo los sitios de la lista."
+"cualquier sitio público. A los sistemas internos solo se llega si están en "
+"esta lista, como https://host o http://host:puerto, separados por espacios. "
+"Quitá ALL para permitir solo los sitios de la lista."
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:7
 msgid ""
-"Resources that are refreshed from a private source URL. Errors are listed"
-" first."
+"Resources that are refreshed from a private source URL. Errors are listed "
+"first."
 msgstr ""
 "Recursos que se actualizan desde una URL de origen privada. Los errores "
 "aparecen primero."
@@ -108,7 +122,7 @@ msgid "Source"
 msgstr "Fuente"
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:14
-#: ckanext/freshfiles/templates/freshfiles/resource.html:35
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:18
 msgid "Check"
 msgstr "Revisar"
 
@@ -137,17 +151,17 @@ msgid "with private headers"
 msgstr "con cabeceras privadas"
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:33
-#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:15
 msgid "Daily"
 msgstr "Cada día"
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:33
-#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:15
 msgid "Weekly"
 msgstr "Cada semana"
 
 #: ckanext/freshfiles/templates/freshfiles/admin.html:33
-#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:15
 msgid "Monthly"
 msgstr "Cada mes"
 
@@ -179,84 +193,112 @@ msgstr "Actualización automática"
 
 #: ckanext/freshfiles/templates/freshfiles/resource.html:9
 msgid ""
-"The portal downloads the file from a source URL on a schedule and "
-"replaces the file of this resource only when its content changed. The "
-"source URL and its headers are private: only editors of this resource see"
-" this page, and they are never published."
+"The portal downloads the file from a source URL on a schedule and replaces "
+"the file of this resource only when its content changed. The source URL and "
+"its headers are private: only editors of this resource see this page, and "
+"they are never published."
 msgstr ""
-"El portal descarga el archivo desde una URL de origen cada cierto tiempo "
-"y reemplaza el archivo de este recurso solo cuando cambió su contenido. "
-"La URL de origen y sus cabeceras son privadas: esta página la ven solo "
-"quienes pueden editar el recurso, y nunca se publican."
+"El portal descarga el archivo desde una URL de origen cada cierto tiempo y "
+"reemplaza el archivo de este recurso solo cuando cambió su contenido. La URL "
+"de origen y sus cabeceras son privadas: esta página la ven solo quienes "
+"pueden editar el recurso, y nunca se publican."
 
 #: ckanext/freshfiles/templates/freshfiles/resource.html:15
 msgid "Last error"
 msgstr "Último error"
 
 #: ckanext/freshfiles/templates/freshfiles/resource.html:25
+msgid ""
+"This resource already has an uploaded file. If you turn the automatic update "
+"on, that file will be replaced by the one downloaded from the source URL."
+msgstr ""
+"Este recurso ya tiene un archivo subido. Si activás la actualización "
+"automática, ese archivo se va a reemplazar por el que se descargue de la URL "
+"de origen."
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:27
+msgid ""
+"This resource is a link today. If you turn the automatic update on, it will "
+"become an uploaded file with the content downloaded from the source URL."
+msgstr ""
+"Hoy este recurso es un enlace. Si activás la actualización automática, pasa a"
+" ser un archivo subido con el contenido que se descargue de la URL de origen."
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:33
+msgid "The automatic update is off for this resource."
+msgstr "La actualización automática está desactivada para este recurso."
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:36
+msgid "Turn on the automatic update"
+msgstr "Activar la actualización automática"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:48
+msgid "Turn off"
+msgstr "Desactivar"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:50
+msgid "Check now"
+msgstr "Revisar ahora"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:53
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:55
+msgid "Save"
+msgstr "Guardar"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:61
+msgid "Latest checks"
+msgstr "Últimas revisiones"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:64
+msgid "Date"
+msgstr "Fecha"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:64
+msgid "Result"
+msgstr "Resultado"
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:64
+msgid "Detail"
+msgstr "Detalle"
+
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:7
 msgid "Source URL"
 msgstr "URL de origen"
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:28
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:11
 msgid ""
-"If the URL carries a token (what comes after the ?), its value is hidden "
-"once saved. To change it, write the full URL again."
+"If the URL carries a token (what comes after the ?), its value is hidden once"
+" saved. To change it, write the full URL again."
 msgstr ""
-"Si la URL lleva un token (lo que va después del ?), su valor se oculta al"
-" guardar. Para cambiarlo, escribí de nuevo la URL completa."
+"Si la URL lleva un token (lo que va después del ?), su valor se oculta al "
+"guardar. Para cambiarlo, escribí de nuevo la URL completa."
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:37
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:20
 msgid "Private headers"
 msgstr "Cabeceras privadas"
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:40
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:23
 msgid ""
 "Optional. One per line, as Name: value. Use them when the source needs a "
 "token or a password. Saved values are never shown again."
 msgstr ""
-"Opcional. Una por línea, como Nombre: valor. Sirven cuando la fuente pide"
-" un token o una contraseña. Los valores guardados no se vuelven a "
-"mostrar."
+"Opcional. Una por línea, como Nombre: valor. Sirven cuando la fuente pide un "
+"token o una contraseña. Los valores guardados no se vuelven a mostrar."
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:42
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:25
 msgid "Saved headers:"
 msgstr "Cabeceras guardadas:"
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:42
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:25
 msgid "Leave this empty to keep them."
 msgstr "Dejá este campo vacío para conservarlas."
 
-#: ckanext/freshfiles/templates/freshfiles/resource.html:47
+#: ckanext/freshfiles/templates/freshfiles/snippets_source_fields.html:30
 msgid "Remove the saved headers"
 msgstr "Quitar las cabeceras guardadas"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:53
-msgid "Turn off"
-msgstr "Desactivar"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:55
-msgid "Check now"
-msgstr "Revisar ahora"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:57
-msgid "Save"
-msgstr "Guardar"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:62
-msgid "Latest checks"
-msgstr "Últimas revisiones"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:65
-msgid "Date"
-msgstr "Fecha"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:65
-msgid "Result"
-msgstr "Resultado"
-
-#: ckanext/freshfiles/templates/freshfiles/resource.html:65
-msgid "Detail"
-msgstr "Detalle"
 
 #: ckanext/freshfiles/templates/freshfiles/snippets_status.html:3
 msgid "Error"
@@ -273,4 +315,18 @@ msgstr "Sin cambios"
 #: ckanext/freshfiles/templates/freshfiles/snippets_status.html:9
 msgid "Not checked yet"
 msgstr "Todavía sin revisar"
+
+#: ckanext/freshfiles/templates/package/snippets/resource_upload_field.html:13
+msgid "Update automatically from another system"
+msgstr "Actualizar automáticamente desde otro sistema"
+
+#: ckanext/freshfiles/templates/package/snippets/resource_upload_field.html:15
+msgid ""
+"The portal downloads the file from the source URL now and looks for changes "
+"on a schedule. The source URL and its headers are private: they are never "
+"published. The resource becomes an uploaded file, not a link."
+msgstr ""
+"El portal descarga el archivo desde la URL de origen ahora y busca cambios "
+"cada cierto tiempo. La URL de origen y sus cabeceras son privadas: nunca se "
+"publican. El recurso pasa a ser un archivo subido, no un enlace."
 

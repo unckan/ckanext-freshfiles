@@ -1,0 +1,31 @@
+{# Form fields of a source: URL, frequency and private headers.
+   data, errors - form values and errors; source - the saved source, if any
+   prefix - put before the name of each field (default: none)
+   is_required - mark the source URL as required (default: true) #}
+{% set prefix = prefix or '' %}
+{% import 'macros/form.html' as form %}
+{% call form.input(prefix ~ 'source_url', label=_('Source URL'), value=data.source_url, error=errors.source_url,
+                   is_required=(is_required is not defined or is_required),
+                   placeholder='https://example.org/report.csv', attrs={'class': 'form-control', 'autocomplete': 'off'}) %}
+  <span class="info-block">
+    {% trans %}If the URL carries a token (what comes after the ?), its value is hidden once saved. To change it, write the full URL again.{% endtrans %}
+  </span>
+{% endcall %}
+{% set options = [] %}
+{% for value, text in [('daily', _('Daily')), ('weekly', _('Weekly')), ('monthly', _('Monthly'))] %}
+  {% do options.append({'value': value, 'text': text}) %}
+{% endfor %}
+{{ form.select(prefix ~ 'frequency', label=_('Check'), options=options, selected=data.frequency or 'weekly', error=errors.frequency) }}
+
+{% call form.textarea(prefix ~ 'headers', label=_('Private headers'), value='', error=errors.headers, rows=3,
+                      placeholder='Authorization: Bearer ...', attrs={'class': 'form-control', 'autocomplete': 'off'}) %}
+  <span class="info-block">
+    {% trans %}Optional. One per line, as Name: value. Use them when the source needs a token or a password. Saved values are never shown again.{% endtrans %}
+    {% if source and source.header_names %}
+      <br>{{ _('Saved headers:') }} <strong>{{ source.header_names|join(', ') }}</strong>. {{ _('Leave this empty to keep them.') }}
+    {% endif %}
+  </span>
+{% endcall %}
+{% if source and source.header_names %}
+  {{ form.checkbox('clear_headers', label=_('Remove the saved headers'), value='true') }}
+{% endif %}

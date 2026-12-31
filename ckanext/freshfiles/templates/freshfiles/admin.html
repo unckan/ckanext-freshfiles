@@ -6,12 +6,12 @@
   <h2>{{ _('Automatic updates') }}</h2>
   <p>{{ _('Resources that are refreshed from a private source URL. Errors are listed first.') }}</p>
   {% if sources %}
+    <div class="table-responsive">
     <table class="table table-bordered table-striped" data-freshfiles-sources>
       <thead>
         <tr>
           <th>{{ _('Resource') }}</th>
           <th>{{ _('Source') }}</th>
-          <th>{{ _('Check') }}</th>
           <th>{{ _('Status') }}</th>
           <th>{{ _('Last check') }}</th>
           <th>{{ _('Last change in the data') }}</th>
@@ -29,19 +29,21 @@
                 {{ source.resource_id }}
               {% endif %}
             </td>
-            <td>{{ source.source }}{% if source.header_names %} <small>({{ _('with private headers') }})</small>{% endif %}</td>
-            <td>{{ {'daily': _('Daily'), 'weekly': _('Weekly'), 'monthly': _('Monthly')}.get(source.frequency, source.frequency) }}</td>
+            <td>{{ source.source }}{% if source.header_names %} <small>({{ _('with private headers') }})</small>{% endif %}
+              <br><small>{{ _('Check') }}: {{ {'daily': _('Daily'), 'weekly': _('Weekly'), 'monthly': _('Monthly')}.get(source.frequency, source.frequency) }}</small>
+            </td>
             <td>
               {% snippet 'freshfiles/snippets_status.html', status=source.latest_status %}
               {% if source.latest_error %}<br><small>{{ source.latest_error }}</small>{% endif %}
             </td>
-            <td>{{ h.render_datetime(source.last_checked, with_hours=True) or _('Never') }}</td>
-            <td>{{ h.render_datetime(source.last_changed, with_hours=True) or _('Never') }}</td>
-            <td>{{ h.render_datetime(source.next_check, with_hours=True) or _('On the next scheduled run') }}</td>
+            <td>{{ h.render_datetime(source.last_checked, date_format='%Y-%m-%d %H:%M') or _('Never') }}</td>
+            <td>{{ h.render_datetime(source.last_changed, date_format='%Y-%m-%d %H:%M') or _('Never') }}</td>
+            <td>{{ h.render_datetime(source.next_check, date_format='%Y-%m-%d %H:%M') or _('On the next scheduled run') }}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
+    </div>
   {% else %}
     <p class="empty">{{ _('No resource has automatic updates yet. Editors turn them on from the "Automatic update" tab of a resource.') }}</p>
   {% endif %}

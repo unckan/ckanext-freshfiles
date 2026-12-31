@@ -27,6 +27,9 @@ does the rest:
   source system.
 - Sysadmins get one page with every connection, its status and its last error.
 
+The screenshots use the Midnight Blue theme of CKAN 2.12. The pages work the
+same with the classic theme.
+
 It does not depend on the DataStore, XLoader or scheming. Replacing the file
 is a regular upload, so whatever loads your DataStore (XLoader, DataPusher or
 nothing) reacts as it does to any new upload.
@@ -62,6 +65,26 @@ URL, how often to check it (daily, weekly, monthly) and, if needed, private
 headers. *Check now* runs it right away; *Turn off* stops the updates and
 keeps the current file.
 
+A new resource can be created this way from the start: in the form of a new
+resource choose *Link* and open **Update automatically from another system**.
+The source URL goes in that block, not in the public link field, and the file
+is downloaded when the resource is saved.
+
+![The block in the form of a new resource](docs/img/new-resource.png)
+
+When a check finds new content, the file is replaced and the dataset gets
+one entry in its activity stream, *updated the dataset*, in the name of the
+editor who configured the source. Checks that find no changes leave nothing
+there. In this example two resources changed in the same run; the entry
+about a resource view comes from the DataStore loader, which reacted to the
+new file as it does to any upload.
+
+![A detected change in the activity stream of the dataset](docs/img/activity.png)
+
+The file keeps its name, so the *Changes* page of that entry has no field
+to compare; the latest checks of each resource are in its Automatic update
+tab.
+
 Sysadmins: **Admin > Automatic updates** lists every source of the portal,
 errors first. This page is only for them: it is the place to see at a glance
 which connections work, which ones failed and why. Each resource links to its
@@ -83,7 +106,8 @@ Everything the pages do is also available in the CKAN action API:
 `freshfiles_source_show`, `freshfiles_source_save`,
 `freshfiles_source_delete`, `freshfiles_source_check`,
 `freshfiles_check_list` and `freshfiles_source_list`. Parameters, permissions
-and examples are in [docs/api.md](docs/api.md).
+and examples are in [docs/api.md](docs/api.md), with how to create a
+resource that updates itself through `resource_create`.
 
 Every check is recorded (date, result and error if any). The tab shows the
 latest ones and `freshfiles_check_list` returns them; the newest 100 per

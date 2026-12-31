@@ -1,0 +1,8 @@
+new-resource:
+  filter: rjsmin
+  output: ckanext-freshfiles/%(version)s-new-resource.js
+  contents:
+    - js/new-resource.js
+  extra:
+    preload:
+      - base/main

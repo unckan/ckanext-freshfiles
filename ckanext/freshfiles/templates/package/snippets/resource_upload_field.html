@@ -1,0 +1,23 @@
+{% ckan_extends %}
+
+{# Under the Link field of the form of a NEW resource: a block to fill and
+   update the resource from a private source URL. The three fields are taken
+   out before the resource is saved (see new_resource.py). #}
+{% block link_controls %}
+  {{ super() }}
+  {% if not data.id %}
+    {% asset 'ckanext-freshfiles/new-resource' %}
+    <details class="freshfiles-new-resource border rounded p-3 mb-3" data-module="freshfiles-new-resource"
+             data-module-placeholder="{{ h.url_for('dataset.read', id=request.view_args.get('id'), _external=true, locale='default') }}"
+             {{ 'open' if data.freshfiles_source_url or errors.freshfiles_source_url or errors.freshfiles_headers }}>
+      <summary class="fw-bold"><i class="fa fa-arrows-rotate"></i> {{ _('Update automatically from another system') }}</summary>
+      <p>
+        {% trans %}The portal downloads the file from the source URL now and looks for changes on a schedule. The source URL and its headers are private: they are never published. The resource becomes an uploaded file, not a link.{% endtrans %}
+      </p>
+      {% snippet 'freshfiles/snippets_source_fields.html',
+         data={'source_url': data.freshfiles_source_url, 'frequency': data.freshfiles_frequency},
+         errors={'source_url': errors.freshfiles_source_url, 'frequency': errors.freshfiles_frequency, 'headers': errors.freshfiles_headers},
+         source=none, prefix='freshfiles_', is_required=false %}
+    </details>
+  {% endif %}
+{% endblock %}
