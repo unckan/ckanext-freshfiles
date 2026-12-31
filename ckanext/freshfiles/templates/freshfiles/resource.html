@@ -1,0 +1,78 @@
+{% extends "package/resource_edit_base.html" %}
+{% import 'macros/form.html' as form %}
+
+{% block subtitle %}{{ _('Automatic update') }} {{ g.template_title_delimiter }} {{ h.resource_display_name(resource) }}{% endblock %}
+
+{% block form %}
+  <h2>{{ _('Automatic update') }}</h2>
+  <p>
+    {% trans %}The portal downloads the file from a source URL on a schedule and replaces the file of this resource only when its content changed. The source URL and its headers are private: only editors of this resource see this page, and they are never published.{% endtrans %}
+  </p>
+
+  {% if source %}
+    <table class="table table-bordered table-condensed" data-freshfiles-status>
+      <tr><th>{{ _('Status') }}</th><td>{% snippet 'freshfiles/snippets_status.html', status=source.latest_status %}</td></tr>
+      {% if source.latest_error %}<tr><th>{{ _('Last error') }}</th><td>{{ source.latest_error }}</td></tr>{% endif %}
+      <tr><th>{{ _('Last check') }}</th><td>{{ h.render_datetime(source.last_checked, with_hours=True) or _('Never') }}</td></tr>
+      <tr><th>{{ _('Last change in the data') }}</th><td>{{ h.render_datetime(source.last_changed, with_hours=True) or _('Never') }}</td></tr>
+      <tr><th>{{ _('Next check') }}</th><td>{{ h.render_datetime(source.next_check, with_hours=True) or _('On the next scheduled run') }}</td></tr>
+    </table>
+  {% endif %}
+
+  <form method="post" class="dataset-form">
+    {{ h.csrf_input() }}
+    {{ form.errors(errors) }}
+    {% call form.input('source_url', label=_('Source URL'), value=data.source_url, error=errors.source_url, is_required=true,
+                       placeholder='https://example.org/report.csv', attrs={'class': 'form-control', 'autocomplete': 'off'}) %}
+      <span class="info-block">
+        {% trans %}If the URL carries a token (what comes after the ?), its value is hidden once saved. To change it, write the full URL again.{% endtrans %}
+      </span>
+    {% endcall %}
+    {% set options = [] %}
+    {% for value, text in [('daily', _('Daily')), ('weekly', _('Weekly')), ('monthly', _('Monthly'))] %}
+      {% do options.append({'value': value, 'text': text}) %}
+    {% endfor %}
+    {{ form.select('frequency', label=_('Check'), options=options, selected=data.frequency or 'weekly', error=errors.frequency) }}
+
+    {% call form.textarea('headers', label=_('Private headers'), value='', error=errors.headers, rows=3,
+                          placeholder='Authorization: Bearer ...', attrs={'class': 'form-control', 'autocomplete': 'off'}) %}
+      <span class="info-block">
+        {% trans %}Optional. One per line, as Name: value. Use them when the source needs a token or a password. Saved values are never shown again.{% endtrans %}
+        {% if source and source.header_names %}
+          <br>{{ _('Saved headers:') }} <strong>{{ source.header_names|join(', ') }}</strong>. {{ _('Leave this empty to keep them.') }}
+        {% endif %}
+      </span>
+    {% endcall %}
+    {% if source and source.header_names %}
+      {{ form.checkbox('clear_headers', label=_('Remove the saved headers'), value='true') }}
+    {% endif %}
+
+    <div class="form-actions">
+      {% if source %}
+        <button class="btn btn-danger pull-left float-start" type="submit" name="operation" value="delete"
+                formnovalidate>{{ _('Turn off') }}</button>
+        <button class="btn btn-default btn-secondary" type="submit" name="operation" value="check"
+                formnovalidate>{{ _('Check now') }}</button>
+      {% endif %}
+      <button class="btn btn-primary" type="submit" name="operation" value="save">{{ _('Save') }}</button>
+    </div>
+  </form>
+
+  {% if checks %}
+    <h3>{{ _('Latest checks') }}</h3>
+    <table class="table table-bordered table-condensed" data-freshfiles-checks>
+      <thead>
+        <tr><th>{{ _('Date') }}</th><th>{{ _('Result') }}</th><th>{{ _('Detail') }}</th></tr>
+      </thead>
+      <tbody>
+        {% for check in checks %}
+          <tr>
+            <td>{{ h.render_datetime(check.checked_at, with_hours=True) }}</td>
+            <td>{% snippet 'freshfiles/snippets_status.html', status=check.status %}</td>
+            <td>{{ check.error or '' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

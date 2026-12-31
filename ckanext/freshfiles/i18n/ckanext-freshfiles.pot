@@ -1,0 +1,257 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-31 19:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ckanext/freshfiles/actions.py:68
+msgid "This resource has no source"
+msgstr ""
+
+#: ckanext/freshfiles/actions.py:92
+msgid "Choose daily, weekly or monthly"
+msgstr ""
+
+#: ckanext/freshfiles/actions.py:98
+msgid "Write one header per line, as Name: value"
+msgstr ""
+
+#: ckanext/freshfiles/auth.py:10
+msgid "Only editors of the resource can manage its source"
+msgstr ""
+
+#: ckanext/freshfiles/plugin.py:15
+#, python-brace-format
+msgid "Write ALL or sites as https://host, separated by spaces. Not valid: {item}"
+msgstr ""
+
+#: ckanext/freshfiles/views.py:18
+#, python-brace-format
+msgid "The check failed: {error}"
+msgstr ""
+
+#: ckanext/freshfiles/views.py:20
+msgid "The source had changes and the file was updated."
+msgstr ""
+
+#: ckanext/freshfiles/views.py:22
+msgid "The source has no changes. The file was left as it is."
+msgstr ""
+
+#: ckanext/freshfiles/views.py:33 ckanext/freshfiles/views.py:35
+msgid "Resource not found"
+msgstr ""
+
+#: ckanext/freshfiles/views.py:47
+msgid "Automatic updates were turned off. The current file was kept."
+msgstr ""
+
+#: ckanext/freshfiles/views.py:53
+msgid "Saved. The source will be checked on the next scheduled run."
+msgstr ""
+
+#: ckanext/freshfiles/views.py:86
+msgid "Need to be system administrator to administer"
+msgstr ""
+
+#: ckanext/freshfiles/templates/admin/base.html:5
+#: ckanext/freshfiles/templates/freshfiles/admin.html:3
+#: ckanext/freshfiles/templates/freshfiles/admin.html:6
+msgid "Automatic updates"
+msgstr ""
+
+#: ckanext/freshfiles/templates/admin/config.html:8
+msgid "Automatic updates: allowed sites"
+msgstr ""
+
+#: ckanext/freshfiles/templates/admin/config.html:11
+msgid ""
+"Sites the portal may download files from. ALL allows any public site. "
+"Internal systems are only reached when listed here, as https://host or "
+"http://host:port, separated by spaces. Remove ALL to allow only the "
+"listed sites."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:7
+msgid ""
+"Resources that are refreshed from a private source URL. Errors are listed"
+" first."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:12
+msgid "Resource"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:13
+msgid "Source"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:14
+#: ckanext/freshfiles/templates/freshfiles/resource.html:35
+msgid "Check"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:15
+#: ckanext/freshfiles/templates/freshfiles/resource.html:14
+msgid "Status"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:16
+#: ckanext/freshfiles/templates/freshfiles/resource.html:16
+msgid "Last check"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:17
+#: ckanext/freshfiles/templates/freshfiles/resource.html:17
+msgid "Last change in the data"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:18
+#: ckanext/freshfiles/templates/freshfiles/resource.html:18
+msgid "Next check"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:32
+msgid "with private headers"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:33
+#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+msgid "Daily"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:33
+#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+msgid "Weekly"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:33
+#: ckanext/freshfiles/templates/freshfiles/resource.html:32
+msgid "Monthly"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:38
+#: ckanext/freshfiles/templates/freshfiles/admin.html:39
+#: ckanext/freshfiles/templates/freshfiles/resource.html:16
+#: ckanext/freshfiles/templates/freshfiles/resource.html:17
+msgid "Never"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:40
+#: ckanext/freshfiles/templates/freshfiles/resource.html:18
+msgid "On the next scheduled run"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/admin.html:46
+msgid ""
+"No resource has automatic updates yet. Editors turn them on from the "
+"\"Automatic update\" tab of a resource."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:4
+#: ckanext/freshfiles/templates/freshfiles/resource.html:7
+#: ckanext/freshfiles/templates/package/resource_edit_base.html:6
+msgid "Automatic update"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:9
+msgid ""
+"The portal downloads the file from a source URL on a schedule and "
+"replaces the file of this resource only when its content changed. The "
+"source URL and its headers are private: only editors of this resource see"
+" this page, and they are never published."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:15
+msgid "Last error"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:25
+msgid "Source URL"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:28
+msgid ""
+"If the URL carries a token (what comes after the ?), its value is hidden "
+"once saved. To change it, write the full URL again."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:37
+msgid "Private headers"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:40
+msgid ""
+"Optional. One per line, as Name: value. Use them when the source needs a "
+"token or a password. Saved values are never shown again."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:42
+msgid "Saved headers:"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:42
+msgid "Leave this empty to keep them."
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:47
+msgid "Remove the saved headers"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:53
+msgid "Turn off"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:55
+msgid "Check now"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:57
+msgid "Save"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:62
+msgid "Latest checks"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:65
+msgid "Date"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:65
+msgid "Result"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/resource.html:65
+msgid "Detail"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/snippets_status.html:3
+msgid "Error"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/snippets_status.html:5
+msgid "Updated"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/snippets_status.html:7
+msgid "No changes"
+msgstr ""
+
+#: ckanext/freshfiles/templates/freshfiles/snippets_status.html:9
+msgid "Not checked yet"
+msgstr ""
+

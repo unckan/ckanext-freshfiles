@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# This page is only reachable by editors of the resource, like the tab itself #}
+{% block inner_primary_nav %}
+  {{ super() }}
+  {{ h.build_nav_icon('freshfiles.resource', _('Automatic update'), id=pkg.name, resource_id=res.id, icon='arrows-rotate') }}
+{% endblock %}

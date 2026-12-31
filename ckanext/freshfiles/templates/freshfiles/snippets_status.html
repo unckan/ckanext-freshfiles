@@ -1,0 +1,10 @@
+{# badge for a check status: error, updated, unchanged or none (never checked) #}
+{% if status == 'error' %}
+  <span class="badge bg-danger label label-danger">{{ _('Error') }}</span>
+{% elif status == 'updated' %}
+  <span class="badge bg-success label label-success">{{ _('Updated') }}</span>
+{% elif status == 'unchanged' %}
+  <span class="badge bg-secondary label label-default">{{ _('No changes') }}</span>
+{% else %}
+  <span class="badge bg-warning label label-warning">{{ _('Not checked yet') }}</span>
+{% endif %}

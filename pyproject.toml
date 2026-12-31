@@ -1,0 +1,47 @@
+[project]
+name = "ckanext-freshfiles"
+version = "0.1.0"
+description = "Keep uploaded CKAN resources fresh from a private source URL"
+readme = "README.md"
+authors = [
+    {name = "unckan"}
+]
+license = {text = "AGPL"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+keywords = [ "CKAN", "resources", "sync", "refresh", ]
+dependencies = ["requests"]
+
+[project.urls]
+Homepage = "https://github.com/unckan/ckanext-freshfiles"
+
+[project.entry-points."ckan.plugins"]
+freshfiles = "ckanext.freshfiles.plugin:FreshfilesPlugin"
+
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ckanext*"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+        "ignore::sqlalchemy.exc.SADeprecationWarning",
+        "ignore::sqlalchemy.exc.SAWarning",
+        "ignore::DeprecationWarning",
+]
+addopts = "--ckan-ini test.ini"
+
+[tool.ruff]
+line-length = 127
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

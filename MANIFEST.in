@@ -1,0 +1,5 @@
+include README.md
+include LICENSE
+recursive-include ckanext/freshfiles/templates *.html
+recursive-include ckanext/freshfiles/i18n *.pot *.po *.mo
+recursive-include ckanext/freshfiles/migration *.ini *.py *.mako

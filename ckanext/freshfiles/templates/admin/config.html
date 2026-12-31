@@ -1,0 +1,14 @@
+{% ckan_extends %}
+{% import 'macros/form.html' as form %}
+
+{# Adds the allowed origins of ckanext-freshfiles to the admin config page. #}
+{% block admin_form %}
+  {{ super() }}
+  {% set option = 'ckanext.freshfiles.allowed_origins' %}
+  {% call form.input(option, id='field-freshfiles-allowed-origins', label=_('Automatic updates: allowed sites'),
+                     value=data[option] or 'ALL', error=errors[option] if errors else '', classes=['control-medium']) %}
+    <span class="info-block">
+      {% trans %}Sites the portal may download files from. ALL allows any public site. Internal systems are only reached when listed here, as https://host or http://host:port, separated by spaces. Remove ALL to allow only the listed sites.{% endtrans %}
+    </span>
+  {% endcall %}
+{% endblock %}
