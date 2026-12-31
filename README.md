@@ -5,6 +5,15 @@ Keep uploaded CKAN resources fresh from a private source URL.
 Some files are produced by another system (a BI server, a report endpoint, an
 internal export) and published in CKAN by uploading them again and again.  
 Some users don't want to maintain a script to push them via CKAN API.  
+
+This is what an editor sees: a new tab, **Automatic update**, in the pages
+to manage a resource. There they set where the file comes from and how often
+to look for changes, and they see the result of the latest checks. In this
+example the source is a report that needs a token: once saved, the token is
+never shown again.
+
+![The Automatic update tab of a resource](docs/img/resource-tab.png)
+
 With this extension an editor tells CKAN where the file comes from, and CKAN
 does the rest:
 
@@ -53,7 +62,12 @@ URL, how often to check it (daily, weekly, monthly) and, if needed, private
 headers. *Check now* runs it right away; *Turn off* stops the updates and
 keeps the current file.
 
-Sysadmins: **Admin > Automatic updates** lists every source, errors first.
+Sysadmins: **Admin > Automatic updates** lists every source of the portal,
+errors first. This page is only for them: it is the place to see at a glance
+which connections work, which ones failed and why. Each resource links to its
+Automatic update tab. The source is shown without its token.
+
+![The Automatic updates page for sysadmins](docs/img/admin.png)
 
 Commands:
 
@@ -63,10 +77,13 @@ ckan freshfiles run --all      # check all of them now
 ckan freshfiles check <resource id>
 ```
 
-API (same permission as editing the resource; `freshfiles_source_list` is for
-sysadmins): `freshfiles_source_show`, `freshfiles_source_save`,
-`freshfiles_source_delete`, `freshfiles_source_check`, `freshfiles_source_list`,
-`freshfiles_check_list`.
+### New API endpoints
+
+Everything the pages do is also available in the CKAN action API:
+`freshfiles_source_show`, `freshfiles_source_save`,
+`freshfiles_source_delete`, `freshfiles_source_check`,
+`freshfiles_check_list` and `freshfiles_source_list`. Parameters, permissions
+and examples are in [docs/api.md](docs/api.md).
 
 Every check is recorded (date, result and error if any). The tab shows the
 latest ones and `freshfiles_check_list` returns them; the newest 100 per
